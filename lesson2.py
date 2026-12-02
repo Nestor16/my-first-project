@@ -1,11 +1,16 @@
 #Lesson 2: Variables & Input
 
+# Part 1 - Store information in variables
 name = "Nestor"
-age = 25
-print("Hello, my name is", name)
-print("I am", age, "years old")
+favorite_color = "blue"
+print("Hi! I'm", name)
+print("My favorite color is", favorite_color)
 
 print("-" * 30)
 
-your_name = input("What is your name? ")
-print("Nice to meet you,", your_name, "!")
+# Part 2 - Talk to the user!
+user_name = input("What's your name? ")
+user_color = input("What's your favorite color? ")
+
+print("\nNice to meet you,", user_name, "!")
+print(user_color, "is a great choice!")
