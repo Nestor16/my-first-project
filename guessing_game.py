@@ -38,6 +38,6 @@ def play_game():
         
     print("\nThanks for playing! 👋 Come back soon!\n")
 
-    # ▶️ Start the game!
-    if __name__ == "__main__":
-        play_game()
+# ▶️ Start the game!
+if __name__ == "__main__":
+    play_game()
