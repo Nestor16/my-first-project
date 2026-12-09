@@ -13,12 +13,12 @@ def save_tasks():
     print("💾 List saved!\n")
 
 def load_tasks():
-    """📁 Load tasks from file when program stars"""
+    """📁 Load tasks from file when program starts"""
     global tasks
     try:
         with open(SAVE_FILE, "r") as file:
             tasks = json.load(file)
-        print(f"📁 Loaded{len(tasks)} task(s) from your save list!\n")
+        print(f"📁 Loaded {len(tasks)} task(s) from your save list!\n")
     except FileNotFoundError:
         tasks = []
         print("📋 Welcome! Starting with a fresh list.\n")
@@ -32,7 +32,7 @@ def add_task():
 def view_tasks():
     """View all tasks"""
     if not tasks:
-        print("🗒️ Your list is empty!\n)
+        print("🗒️ Your list is empty!\n")
         return
 
     print("\n🗒️ YOUR TO-DO LIST:")
@@ -44,7 +44,7 @@ def view_tasks():
 
 def mark_complete():
     """Mark a task as done"""
-    view_task()
+    view_tasks()
     if not tasks:
         return
 
@@ -65,10 +65,10 @@ def delete_task():
         return
 
     try:
-        num = int(input(which number do you want to delete? "))
+        num = int(input("which number do you want to delete? "))
         if 1 <= num <= len(tasks):
             removed = tasks.pop(num - 1)
-            print(f"🗑️ Deleted: {removed}['description']}\n")
+            print(f"🗑️ Deleted: {removed['description']}\n")
         else:
             print("❌ That task number doesn't exist!\n")
     except ValueError:
@@ -88,7 +88,7 @@ def show_menu():
 
 def main():
     """Main program loop"""
-    load_task # 📁 Load save tasks FIRST
+    load_tasks() # 📁 Load save tasks FIRST
 
     while True:
         show_menu()
@@ -104,12 +104,12 @@ def main():
             delete_task()
         elif choice == "0":
             save_tasks()  # 💾 Save BEFORE exiting!
-            print("\n"👋 Goodbye! Your tasks are saved. See you next time! ✨")
+            print("\n 👋 Goodbye! Your tasks are saved. See you next time! ✨")
             break
         else:
             print("❌ Please choose a number between 0 and 4!\n")
 
-! ▶️ Start the app!
+# ▶️ Start the app!
 if __name__ == "__main__":
     main()
 
